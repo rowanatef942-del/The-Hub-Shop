@@ -112,10 +112,11 @@ const Products = () => {
       if (sortType === "Price: Low to High") return a.price - b.price;
       if (sortType === "Price: High to Low") return b.price - a.price;
       return 0;
-    });
+    })
 
 
- if (isLoading) return (
+ if (isLoading) 
+  return (
     <div className="flex justify-center py-20">
       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
     </div>
@@ -158,7 +159,7 @@ const Products = () => {
                     </button>
 
 
-                  ))};
+                  ))}
 
                   
                 </div>

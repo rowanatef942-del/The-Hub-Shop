@@ -7,7 +7,7 @@ const Categories = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   
-  // سحب الأقسام والمنتجات
+  
   const { allCategories, allProducts, isLoading } = useSelector((state) => state.products);
 
   useEffect(() => {
@@ -18,17 +18,17 @@ const Categories = () => {
   const filteredCategories = allCategories?.filter((cat) => {
     const hasProducts = allProducts?.some(product => 
       product.category?._id === cat._id || product.category === cat._id
-    );
+    )
     
-    const excludedNames = ["supermarket", "beauty&health", "baby and toys", "music", "books", "home", "mobile"];
+    const excludedNames = ["supermarket", "beauty&health", "baby and toys", "music", "books", "home", "mobile"]
     const isNotExcluded = !excludedNames.includes(cat.name.toLowerCase().trim());
     
     return hasProducts && isNotExcluded;
-  });
+  })
 
   const handleCategoryClick = (categoryName) => {
     navigate('/products', { state: { filterName: categoryName } });
-  };
+  }
 
   if (isLoading) {
     return (
@@ -120,7 +120,7 @@ const Categories = () => {
   </div>
     </div>
     </div>
-  );
-};
+  )
+}
 
 export default Categories;
